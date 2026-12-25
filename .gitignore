@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node
+node_modules/
+dist/
+
+# 运行时产物
+logs/
+.run/
+
+# 环境变量
+.env
+
+# 中间件数据卷
+deploy/volumes/

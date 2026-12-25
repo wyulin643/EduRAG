@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EduRAG 交互测试</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f6fed'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='white' font-family='sans-serif'%3EE%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">E</span>
+      <div>
+        <strong>EduRAG</strong>
+        <span class="sub">交互测试台</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <label class="api-label">API
+        <input id="apiBase" type="text" spellcheck="false" title="算法端地址">
+      </label>
+      <span id="healthDot" class="dot" title="健康检查中…"></span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="panel">
+        <h3>会话</h3>
+        <label class="field-label" for="sessionId">session_id</label>
+        <div class="row">
+          <input id="sessionId" type="text" spellcheck="false">
+          <button id="newSession" class="btn ghost" title="生成新的 session_id">新建</button>
+        </div>
+        <div class="row">
+          <button id="loadHistory" class="btn ghost">加载历史</button>
+          <button id="clearHistory" class="btn danger">清空历史</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+
+      <section class="panel">
+        <h3>请求选项</h3>
+        <label class="field-label" for="sourceFilter">source_filter</label>
+        <select id="sourceFilter">
+          <option value="">全部（不筛选）</option>
+          <option value="ai">ai</option>
+        </select>
+        <label class="checkbox">
+          <input id="streamToggle" type="checkbox" checked>
+          <span>流式（SSE /api/stream）</span>
+        </label>
+        <p class="hint">流式逐 token 显示；非流式调用 /api/query。回答下方可查看 timings、引用和 request_id。</p>
+      </section>
+    </aside>
+
+    <section class="chat-pane">
+      <div id="messages" class="messages">
+        <div class="empty" id="emptyHint">
+          <div class="empty-icon">💬</div>
+          <p>输入问题开始测试，例如：<button type="button" class="example" data-q="AI学科的课程内容是什么">AI学科的课程内容是什么</button></p>
+        </div>
+      </div>
+      <form id="askForm" class="composer">
+        <textarea id="question" rows="2" placeholder="输入问题，Enter 发送，Shift+Enter 换行" required></textarea>
+        <button type="submit" id="sendBtn" class="btn primary">发送</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
