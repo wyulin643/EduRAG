@@ -21,6 +21,16 @@ class Settings(BaseSettings):
     # ---- 数据目录（数据与代码分离，输出也放这里）----
     edu_data_dir: str = "/home/user9763/IT/EduData"
 
+    # ---- 多模态数据处理（PDF 图片 OCR / 图片 / PPTX / DOCX 内嵌图）----
+    multimodal_enabled: bool = True
+    multimodal_input_dir: str = "/home/user9763/IT/EduData/rag_qa/data/ai_data"
+    multimodal_output_dir: str = "/home/user9763/IT/EduData/processed/multimodal"
+    multimodal_ocr_enabled: bool = True
+    multimodal_pdf_ocr_width_ratio: float = 0.6
+    multimodal_pdf_ocr_height_ratio: float = 0.6
+    multimodal_save_images: bool = False
+    multimodal_images_dir: str = "/home/user9763/IT/EduData/processed/multimodal/images"
+
     # ---- 应用服务端口 ----
     backend_host: str = "0.0.0.0"
     backend_port: int = 8080

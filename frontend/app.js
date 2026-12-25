@@ -455,6 +455,18 @@
   el.loadHistory.addEventListener("click", loadHistory);
   el.clearHistory.addEventListener("click", clearHistory);
 
+  // 支持 URL 参数：?q=问题&autorun=1 自动发起一次问答（方便截图/演示）
+  const urlParams = new URLSearchParams(window.location.search);
+  const autoQuery = urlParams.get("q");
+  if (autoQuery) {
+    el.question.value = autoQuery;
+    if (urlParams.get("autorun") === "1") {
+      setTimeout(() => {
+        if (!state.sending) el.askForm.requestSubmit();
+      }, 200);
+    }
+  }
+
   bindExampleButtons();
   checkHealth();
 })();
